@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package payments;
+option java_multiple_files = true;
+option java_package = "com.grpc.payments";
+option java_outer_classname = "PaymentsProto";
+
+
+service PaymentsService {
+  rpc getPayments(PaymentsRequest) returns (PaymentsResponse);
+}
+
+message PaymentsRequest{
+ string paymentId = 1;
+}
+
+message PaymentsResponse{
+  string paymentId = 1;
+  double amount = 2;
+  string timestamp = 3;
+}
